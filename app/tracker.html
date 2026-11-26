@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dompet Keluarga — Pelacak Pemasukan dan Pengeluaran</title>
+<meta name="description" content="Tabel pemasukan dan pengeluaran bulanan yang bisa ditambah dan dihapus, dengan total per kategori dan saldo yang langsung berubah.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314532d'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23d97706' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+</head>
+<body data-page="tracker">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&#9670;</span>Dompet Keluarga</a>
+    <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+      <ul>
+        <li><a data-nav="dashboard" href="index.html">Dasbor</a></li>
+        <li><a data-nav="planner" href="planner.html">Perencana</a></li>
+        <li><a data-nav="tracker" href="tracker.html">Pelacak</a></li>
+        <li><a data-nav="tips" href="tips.html">Tips Hemat</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h1>Pelacak pemasukan dan pengeluaran</h1>
+    <p class="lede">Bulan contoh keluarga berempat di Jakarta, November 2026.
+      Tambah baris Anda sendiri atau hapus baris yang ada — total dan saldo langsung berubah.
+      Angka awal di sini sama persis dengan angka di <a href="index.html">Dasbor</a>.</p>
+
+    <section class="card" aria-label="Ringkasan bulan ini">
+      <h2>Ringkasan bulan ini</h2>
+      <div class="result-line"><span>Total pemasukan</span><strong id="total-income">Rp10.000.000</strong></div>
+      <div class="result-line"><span>Total kebutuhan</span><strong id="total-needs">Rp5.000.000</strong></div>
+      <div class="result-line"><span>Total keinginan</span><strong id="total-wants">Rp3.000.000</strong></div>
+      <div class="result-line"><span>Total belanja (kebutuhan + keinginan)</span><strong id="total-spent">Rp8.000.000</strong></div>
+      <div class="result-line"><span>Sisa untuk ditabung</span><strong id="balance">Rp2.000.000</strong></div>
+      <div class="result-line"><span>Dialokasikan ke tabungan</span><strong id="total-save">Rp2.000.000</strong></div>
+      <div class="result-line"><span>Sisa belum dialokasikan</span><strong id="unallocated">Rp0</strong></div>
+    </section>
+
+    <section class="card" aria-label="Tabel pemasukan dan pengeluaran">
+      <h2>Tabel bulan ini</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Keterangan</th><th>Kategori</th><th class="num">Jumlah</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="tracker-body"></tbody>
+        </table>
+      </div>
+      <p><button type="button" class="secondary" id="reset-tracker">Kembalikan ke contoh awal</button></p>
+    </section>
+
+    <section class="card" aria-label="Tambah baris">
+      <h2>Tambah baris baru</h2>
+      <form id="add-row-form">
+        <div class="form-row">
+          <div>
+            <label for="row-desc">Keterangan</label>
+            <input type="text" id="row-desc" placeholder="Contoh: Belanja pasar minggu ini" maxlength="80">
+          </div>
+          <div>
+            <label for="row-kind">Kategori</label>
+            <select id="row-kind">
+              <option value="needs">Kebutuhan</option>
+              <option value="wants">Keinginan</option>
+              <option value="save">Tabungan</option>
+              <option value="income">Pemasukan</option>
+            </select>
+          </div>
+        </div>
+        <label for="row-amount">Jumlah (Rp)</label>
+        <input type="number" id="row-amount" min="0" step="1000" inputmode="numeric" placeholder="Contoh: 250000">
+        <p id="add-row-error" role="alert"></p>
+        <p><button type="submit">Tambah ke tabel</button></p>
+      </form>
+      <p class="fine">Baris tabungan dicatat sebagai alokasi dari sisa, bukan belanja — jadi saldo "sisa untuk ditabung"
+        tidak berkurang saat Anda menambah tabungan, tetapi "sisa belum dialokasikan" ikut berubah.</p>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Navigasi bawah">
+      <a href="index.html">Dasbor</a>
+      <a href="planner.html">Perencana</a>
+      <a href="tracker.html">Pelacak</a>
+      <a href="tips.html">Tips Hemat</a>
+    </nav>
+    <p>Dompet Keluarga — situs anggaran rumah tangga. Angka contoh dibuat November 2026. Angka acuan: BPS 2024, Keputusan Gubernur DKI Jakarta No. 829 Tahun 2024, Bank Indonesia November 2025.</p>
+  </div>
+</footer>
+<script src="figures.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

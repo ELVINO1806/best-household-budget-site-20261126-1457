@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dompet Keluarga — Perencana 50/30/20 dan Target Tabungan</title>
+<meta name="description" content="Kalkulator anggaran 50/30/20: masukkan penghasilan bulanan dan lihat pembagian kebutuhan, keinginan, dan tabungan. Plus perencana target tabungan.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314532d'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23d97706' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+</head>
+<body data-page="planner">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&#9670;</span>Dompet Keluarga</a>
+    <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+      <ul>
+        <li><a data-nav="dashboard" href="index.html">Dasbor</a></li>
+        <li><a data-nav="planner" href="planner.html">Perencana</a></li>
+        <li><a data-nav="tracker" href="tracker.html">Pelacak</a></li>
+        <li><a data-nav="tips" href="tips.html">Tips Hemat</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h1>Perencana anggaran 50/30/20</h1>
+    <p class="lede">Aturan 50/30/20 (Warren &amp; Tyagi, <i>All Your Worth</i>, 2005):
+      50% penghasilan untuk kebutuhan, 30% untuk keinginan, 20% untuk tabungan.
+      Ketik penghasilan Anda — pembagiannya langsung berubah.</p>
+
+    <section class="card" aria-label="Kalkulator 50 30 20">
+      <h2>Kalkulator pembagian penghasilan</h2>
+      <label for="income-input">Penghasilan bersih sebulan (Rp)</label>
+      <input type="number" id="income-input" value="10000000" min="0" step="1000" inputmode="numeric">
+      <p>
+        <button type="button" class="preset" data-income-preset="5396761">UMP Jakarta 2025: Rp5.396.761</button>
+        <button type="button" class="preset" data-income-preset="10000000">Keluarga contoh: Rp10.000.000</button>
+        <button type="button" class="preset" data-income-preset="15000000">Rp15.000.000</button>
+      </p>
+      <div class="bucket-bar" aria-hidden="true">
+        <span class="bar-needs" id="bar-needs" style="width:50%"></span><span class="bar-wants" id="bar-wants" style="width:30%"></span><span class="bar-save" id="bar-save" style="width:20%"></span>
+      </div>
+      <div class="result-line"><span><span class="dot" style="background:#1d7a4c"></span>Kebutuhan — 50%</span><strong id="needs-amount">Rp5.000.000</strong></div>
+      <div class="result-line"><span><span class="dot" style="background:#d97706"></span>Keinginan — 30%</span><strong id="wants-amount">Rp3.000.000</strong></div>
+      <div class="result-line"><span><span class="dot" style="background:#2f6fb2"></span>Tabungan — 20%</span><strong id="save-amount">Rp2.000.000</strong></div>
+      <p id="planner-verdict">Dengan penghasilan Rp10.000.000, sisihkan Rp2.000.000 untuk tabungan di awal bulan, sebelum belanja keinginan.</p>
+      <p class="fine">Pembanding: UMP DKI Jakarta 2025 sebesar Rp5.396.761 per bulan (Keputusan Gubernur DKI Jakarta No. 829 Tahun 2024).
+        Pada penghasilan sebesar UMP, tabungan 20%-nya adalah Rp1.079.352 per bulan.</p>
+    </section>
+
+    <section class="card" aria-label="Perencana target tabungan">
+      <h2>Perencana target tabungan</h2>
+      <p>Berapa lama mencapai satu target? Isi target dan berapa yang bisa ditabung tiap bulan.</p>
+      <div class="form-row">
+        <div>
+          <label for="goal-target">Target tabungan (Rp)</label>
+          <input type="number" id="goal-target" value="24000000" min="0" step="100000" inputmode="numeric">
+        </div>
+        <div>
+          <label for="goal-monthly">Tabungan tiap bulan (Rp)</label>
+          <input type="number" id="goal-monthly" value="2000000" min="0" step="100000" inputmode="numeric">
+        </div>
+      </div>
+      <p>
+        <button type="button" class="preset" data-goal-preset="24000000">Dana darurat: Rp24.000.000</button>
+        <button type="button" class="preset" data-goal-preset="6000000">Liburan keluarga: Rp6.000.000</button>
+        <button type="button" class="preset" data-goal-preset="8000000">Laptop untuk anak: Rp8.000.000</button>
+      </p>
+      <p><strong id="goal-result">Butuh 12 bulan (Rp2.000.000 x 12 = Rp24.000.000). Selesai sekitar November 2027.</strong></p>
+      <p class="fine">Dana darurat keluarga contoh ditargetkan 3 bulan pengeluaran (3 x Rp8.000.000 = Rp24.000.000).
+        Menabung Rp2.000.000 sebulan mencapai target itu dalam 12 bulan.</p>
+    </section>
+
+    <section class="card" aria-label="Contoh keluarga">
+      <h2>Contoh: keluarga berpenghasilan Rp10.000.000</h2>
+      <p>Kebutuhan Rp5.000.000 mencakup belanja bahan makanan Rp1.800.000, sewa Rp1.500.000,
+        listrik dan air Rp450.000, transportasi Rp600.000, pulsa dan internet Rp250.000,
+        kesehatan Rp200.000, dan sekolah anak Rp200.000.
+        Keinginan Rp3.000.000 mencakup makan di luar Rp900.000, hiburan Rp350.000,
+        jajan dan kopi Rp450.000, pakaian Rp500.000, dan rekreasi Rp800.000.
+        Rincian lengkapnya ada di halaman <a href="tracker.html">Pelacak</a>.</p>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Navigasi bawah">
+      <a href="index.html">Dasbor</a>
+      <a href="planner.html">Perencana</a>
+      <a href="tracker.html">Pelacak</a>
+      <a href="tips.html">Tips Hemat</a>
+    </nav>
+    <p>Dompet Keluarga — situs anggaran rumah tangga. Angka contoh dibuat November 2026. Angka acuan: BPS 2024, Keputusan Gubernur DKI Jakarta No. 829 Tahun 2024, Bank Indonesia November 2025.</p>
+  </div>
+</footer>
+<script src="figures.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

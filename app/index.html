@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dompet Keluarga — Dasbor Anggaran Rumah Tangga</title>
+<meta name="description" content="Dasbor anggaran keluarga contoh di Jakarta: pemasukan, alokasi 50/30/20, dan kesehatan anggaran, lengkap dengan angka acuan resmi.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314532d'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23d97706' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+</head>
+<body data-page="dashboard">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&#9670;</span>Dompet Keluarga</a>
+    <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+      <ul>
+        <li><a data-nav="dashboard" href="index.html">Dasbor</a></li>
+        <li><a data-nav="planner" href="planner.html">Perencana</a></li>
+        <li><a data-nav="tracker" href="tracker.html">Pelacak</a></li>
+        <li><a data-nav="tips" href="tips.html">Tips Hemat</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h1>Anggaran keluarga contoh, November 2026</h1>
+    <p class="lede">Satu keluarga berempat di Jakarta, berpenghasilan Rp10.000.000 sebulan.
+      Dasbor ini menunjukkan ke mana uang itu pergi, apakah anggarannya sehat,
+      dan angka acuan resmi apa yang dipakai sebagai pembanding.</p>
+
+    <section aria-label="Angka utama">
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="label">Pemasukan</div>
+          <div class="amount">Rp10.000.000</div>
+          <div class="note">Gaji ayah Rp6.000.000 + gaji ibu Rp4.000.000</div>
+        </div>
+        <div class="stat">
+          <div class="label">Kebutuhan (50%)</div>
+          <div class="amount">Rp5.000.000</div>
+          <div class="note">Makan, sewa, listrik, transport, sekolah</div>
+        </div>
+        <div class="stat">
+          <div class="label">Keinginan (30%)</div>
+          <div class="amount">Rp3.000.000</div>
+          <div class="note">Makan di luar, hiburan, rekreasi</div>
+        </div>
+        <div class="stat save">
+          <div class="label">Tabungan (20%)</div>
+          <div class="amount">Rp2.000.000</div>
+          <div class="note">Dana darurat Rp1.200.000 + pendidikan Rp800.000</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="card" aria-label="Diagram alokasi">
+        <h2>Alokasi 50/30/20</h2>
+        <p>Ketuk bagian diagram untuk melihat rinciannya. Tombol di bawah diagram mengganti tampilan antara rupiah dan persen.</p>
+        <div id="allocation-chart"></div>
+      </section>
+
+      <section class="card" aria-label="Kesehatan anggaran">
+        <h2>Apakah anggaran ini sehat?</h2>
+        <ul class="check-list">
+          <li>Tabungan 20% dari pemasukan — memenuhi patokan aturan 50/30/20.</li>
+          <li>Kebutuhan tepat 50% — tidak melebihi batasnya.</li>
+          <li>Keinginan tepat 30% — masih dalam batasnya.</li>
+          <li>Pengeluaran tercatat semua: Rp8.000.000 belanja + Rp2.000.000 tabungan = Rp10.000.000.</li>
+          <li class="warn">Dana darurat baru setengah dari target — masih perlu dikejar.</li>
+        </ul>
+        <h3>Dana darurat</h3>
+        <div class="progress-track" role="img" aria-label="Dana darurat 50 persen dari target">
+          <div class="progress-fill" id="emergency-fill" style="width:50%"></div>
+        </div>
+        <p id="emergency-text">Terkumpul Rp12.000.000 dari target Rp24.000.000 (3 bulan pengeluaran) — 50%.</p>
+      </section>
+    </div>
+
+    <section class="card" aria-label="Angka acuan">
+      <h2>Angka acuan yang dipakai situs ini</h2>
+      <p>Setiap angka di bawah ini berasal dari sumber resmi. Angka keluarga contoh di atas dihitung sendiri dari angka-angka ini dan dari aturan 50/30/20.</p>
+      <ul data-references></ul>
+    </section>
+
+    <section class="card" aria-label="Cara memakai situs ini">
+      <h2>Cara memakai situs ini</h2>
+      <p><strong><a href="planner.html">Perencana</a></strong> — masukkan penghasilan Anda dan lihat pembagian 50/30/20-nya, lalu rencanakan target tabungan.
+        <strong><a href="tracker.html">Pelacak</a></strong> — catat pemasukan dan pengeluaran bulan ini, tambah atau hapus baris, dan lihat saldonya langsung.
+        <strong><a href="tips.html">Tips Hemat</a></strong> — cara-cara praktis menghemat, masing-masing dengan angka dan sumbernya.</p>
+      <p class="fine">Semua alat di situs ini berjalan di peramban Anda saja. Tidak ada data yang dikirim ke mana pun, dan situs ini tetap bekerja tanpa internet.</p>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Navigasi bawah">
+      <a href="index.html">Dasbor</a>
+      <a href="planner.html">Perencana</a>
+      <a href="tracker.html">Pelacak</a>
+      <a href="tips.html">Tips Hemat</a>
+    </nav>
+    <p>Dompet Keluarga — situs anggaran rumah tangga. Angka contoh dibuat November 2026. Angka acuan: BPS 2024, Keputusan Gubernur DKI Jakarta No. 829 Tahun 2024, Bank Indonesia November 2025.</p>
+  </div>
+</footer>
+<script src="figures.js"></script>
+<script src="chart.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
