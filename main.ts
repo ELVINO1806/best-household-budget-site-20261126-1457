@@ -8,10 +8,11 @@
    an existing output still produces identical bytes. */
 
 import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
 
-const REPO_ROOT = process.cwd();
+const REPO_ROOT = dirname(fileURLToPath(import.meta.url));
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
 const CAPS = {
